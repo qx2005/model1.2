@@ -1,0 +1,11 @@
+# Ultralytics requirements
+# Usage: pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+pyqt5-tools
+jupyterlab==3.4.8
+onnx==1.14.1
+onnxslim>=0.1.59
+#onnxruntime==1.14.1
+onnxruntime-gpu==1.14.1
+ultralytics
+numpy==1.26

@@ -1,0 +1,32 @@
+#监控gpu状态
+nvidia-smi
+
+#查看CUDA版本
+nvcc --version
+
+#创建虚拟环境
+conda create -n yolo11 python=3.10
+
+#进入虚拟环境
+conda activate yolo11
+
+#设置镜像源
+pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
+pip config set install.trusted-host pypi.tuna.tsinghua.edu.cn
+
+#安装依赖包
+pip install -r requirements.txt
+
+#推理
+yolo predict model=yolo11n.pt source=images/bus.jpg
+
+# 训练
+yolo train model=yolo11n.pt data=data/medicine.yaml epochs=10 batch=8 amp=False workers=0
+
+
+#gpu版torch下载地址
+https://download.pytorch.org/whl/torch/
+#gpu版torchvision下载地址
+https://download.pytorch.org/whl/torchvision/
+#gpu版torchaudio下载地址
+https://download.pytorch.org/whl/torchaudio/
